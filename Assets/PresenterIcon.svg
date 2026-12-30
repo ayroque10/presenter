@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="55%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#9A3412" />
+    </linearGradient>
+    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Bold rounded squircle badge -->
+  <rect x="16" y="16" width="224" height="224" rx="54" fill="url(#bgGrad)" />
+
+  <!-- Subtle top-left radiant highlight arc -->
+  <path d="M 16 86 C 48 34, 108 16, 170 16 L 70 16 C 40 16, 16 40, 16 70 Z" fill="url(#glowGrad)" />
+
+  <!-- Stylized sweeping "P" / wing-book emblem -->
+  <path
+    d="M 74 196
+       L 74 72
+       C 74 60, 82 54, 96 54
+       L 142 54
+       C 178 54, 200 76, 200 106
+       C 200 138, 176 158, 138 158
+       L 106 158
+       L 106 196
+       C 106 202, 100 206, 90 206
+       C 80 206, 74 202, 74 196 Z
+       M 106 84
+       L 106 128
+       L 138 128
+       C 156 128, 166 118, 166 106
+       C 166 92, 156 84, 138 84 Z"
+    fill="#FFFFFF"
+    fill-rule="evenodd" />
+
+  <!-- Sweeping stage-beam / wing accent -->
+  <path
+    d="M 122 174 C 154 174, 184 186, 204 204 C 176 198, 146 194, 122 196 Z"
+    fill="#FEF08A" />
+</svg>

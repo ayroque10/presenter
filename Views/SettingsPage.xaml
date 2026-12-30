@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="WinUiStarter.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Spacing="24" MaxWidth="640" HorizontalAlignment="Left">
+            <TextBlock Text="Settings" Style="{StaticResource TitleLargeTextBlockStyle}" />
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Appearance" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <ComboBox
+                    x:Name="ThemeComboBox"
+                    Header="App theme"
+                    MinWidth="240"
+                    SelectedIndex="0"
+                    SelectionChanged="ThemeComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Use system setting" Tag="Default" />
+                    <ComboBoxItem Content="Light" Tag="Light" />
+                    <ComboBoxItem Content="Dark" Tag="Dark" />
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Spacing="12">
+                <TextBlock Text="Scripture Output (/output/scripture)" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <ComboBox
+                    x:Name="OutputFontComboBox"
+                    Header="Output font"
+                    MinWidth="240"
+                    SelectionChanged="OutputSetting_Changed">
+                    <ComboBoxItem Content="Cambria" Tag="Cambria" />
+                    <ComboBoxItem Content="Georgia" Tag="Georgia" />
+                    <ComboBoxItem Content="Palatino Linotype" Tag="Palatino Linotype" />
+                    <ComboBoxItem Content="Segoe UI" Tag="Segoe UI" />
+                    <ComboBoxItem Content="Arial" Tag="Arial" />
+                </ComboBox>
+
+                <ComboBox
+                    x:Name="OutputSizeModeComboBox"
+                    Header="Text size"
+                    MinWidth="240"
+                    SelectionChanged="OutputSetting_Changed">
+                    <ComboBoxItem Content="Automatic (Responsive)" Tag="Auto" />
+                    <ComboBoxItem Content="Custom" Tag="Custom" />
+                </ComboBox>
+
+                <StackPanel x:Name="CustomSizePanel" Spacing="4" Visibility="Collapsed">
+                    <Slider
+                        x:Name="OutputFontSizeSlider"
+                        Header="Custom text size (px)"
+                        Minimum="24"
+                        Maximum="140"
+                        StepFrequency="2"
+                        Value="56"
+                        Width="280"
+                        HorizontalAlignment="Left"
+                        ValueChanged="OutputFontSizeSlider_ValueChanged" />
+                </StackPanel>
+
+                <ComboBox
+                    x:Name="OutputBackgroundModeComboBox"
+                    Header="Background"
+                    MinWidth="240"
+                    SelectionChanged="OutputBackgroundMode_SelectionChanged">
+                    <ComboBoxItem Content="None (Transparent)" Tag="None" />
+                    <ComboBoxItem Content="Solid Color" Tag="Color" />
+                    <ComboBoxItem Content="Image" Tag="Image" />
+                    <ComboBoxItem Content="Video" Tag="Video" />
+                </ComboBox>
+
+                <StackPanel x:Name="BackgroundColorPanel" Spacing="8" Visibility="Collapsed">
+                    <ColorPicker
+                        x:Name="BackgroundColorPicker"
+                        Color="#FF000000"
+                        IsAlphaEnabled="False"
+                        IsColorPreviewVisible="True"
+                        IsColorChannelTextInputVisible="False"
+                        IsHexInputVisible="True"
+                        ColorChanged="BackgroundColorPicker_ColorChanged" />
+                </StackPanel>
+
+                <StackPanel x:Name="BackgroundMediaPanel" Orientation="Horizontal" Spacing="10" Visibility="Collapsed">
+                    <Button
+                        x:Name="BrowseMediaButton"
+                        Content="Choose File..."
+                        Click="BrowseMediaButton_Click" />
+                    <TextBlock
+                        x:Name="SelectedMediaText"
+                        VerticalAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="No file selected" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="About" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock
+                    x:Name="RuntimeInfoText"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
